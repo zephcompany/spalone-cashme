@@ -1,6 +1,6 @@
 # Cash Me — site institucional
 
-Site estático da Cash Me (conta global), com 9 páginas: Home, Personal, Business, Pricing, Crypto, Company, Help & support, Open account e Log in.
+Site estático da Cash Me (conta global), em tema claro institucional (fundo branco, texto azul-marinho, azul da marca nos acentos), com 9 páginas: Home, Personal, Business, Pricing, Crypto, Company, Help & support, Open account e Log in.
 
 ## Como ver localmente
 

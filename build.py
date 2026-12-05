@@ -99,8 +99,8 @@ def ccards():
     return f'<div class="ccard-wrap" data-scroll role="img" aria-label="Cash Me Plus cards">{one("ccard--b")}{one()}</div>'
 def final(P, title_lines, desc="", eyebrow="YOUR CASH ME ACCOUNT", business=False, label="Open your account"):
     href = P + "open-account/" + ("?type=business" if business else "")
-    d = f'<p class="lead" style="color:#dbe9ff">{desc}</p>' if desc else ""
-    return f'''<section class="final panel--blue dark" data-scroll>
+    d = f'<p class="lead" style="margin-inline:auto">{desc}</p>' if desc else ""
+    return f'''<section class="final panel--blue" data-scroll>
   <div class="tiles"></div><div class="orb" style="width:900px;height:900px"></div><div class="orb orb--d" style="width:1400px;height:1400px"></div><div class="orb" style="width:2000px;height:2000px"></div><div class="hz"></div>
   <div class="wrap stack"><p class="eb" data-rv>{eyebrow}</p>{h2(*title_lines)}{d}<div data-rv>{btn(label, href, "btn--light")}</div>
   <div class="seals" data-rv><span class="seal">{ic("shield")}Licensed financial partners</span><span class="seal">{ic("globe")}Personal and business accounts</span></div></div>
@@ -122,7 +122,7 @@ def head(page, P):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#06121d">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="{P}assets/img/favicon.png">
 <link rel="preload" href="{P}assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,10 +153,10 @@ def footer(P):
     ex = "".join(f'<a href="{P}{h}">{n}</a>' for n, h in [("Personal", "personal/"), ("Business", "business/"), ("Pricing", "pricing/"), ("Crypto", "crypto/")])
     cm = "".join(f'<a href="{P}{h}">{n}</a>' for n, h in [("Company", "company/"), ("Help & support", "help-support/"), ("Open account", "open-account/"), ("Log in", "log-in/")])
     return f'''</main>
-<footer class="ft dark" data-scroll><div class="tiles"></div>
+<footer class="ft" data-scroll><div class="tiles"></div>
   <div class="wrap">
     <div class="ft__g">
-      <div><a href="{P or "./"}" aria-label="Cash Me home">{logo("logo logo--w")}</a><p class="ft__tag">From Latin America.<br>For a world without borders.</p></div>
+      <div><a href="{P or "./"}" aria-label="Cash Me home">{logo()}</a><p class="ft__tag">From Latin America.<br>For a world without borders.</p></div>
       <nav aria-label="Explore"><h4>EXPLORE</h4>{ex}</nav>
       <nav aria-label="Cash Me"><h4>CASH ME</h4>{cm}</nav>
       <div><h4>FIND US</h4><address>CASHME LTD<br>Company number: 17452107<br>Registered in England and Wales, United Kingdom<br>71-75 Shelton Street, Covent Garden<br>London, WC2H 9JQ, United Kingdom</address></div>
@@ -174,7 +174,7 @@ def footer(P):
 '''
 
 def page_hero(P, eyebrow, title, lead, ctas, visual, extra="", cls=""):
-    return f'''<section class="hero hero--page dark {cls}" data-scroll="out">
+    return f'''<section class="hero hero--page {cls}" data-scroll="out">
   <div class="hero__bg"><img src="{P}assets/img/wave.webp" alt="" width="1440" height="810"></div><div class="tiles"></div>
   <div class="hero__in">
     <div class="hero__c"><p class="eb" data-rv>{eyebrow}</p><h1 class="h1" data-rv style="--d:.08s">{title}</h1>
@@ -214,7 +214,7 @@ def home():
     curr = "".join(f'<a href="personal/" data-rv style="--d:{i*.08}s"><span class="sym">{s}</span><div class="row"><div><strong>{c}</strong><small>{n}</small></div>{ic("ne")}</div></a>' for i, (s, c, n) in enumerate([("€", "EUR", "Euro"), ("$", "USD", "US Dollar"), ("£", "GBP", "Pound Sterling"), ("R$", "BRL", "Brazilian Real")]))
     biz = "".join(f"<div><span>{n}</span><div><h3>{t}</h3><p>{c}</p></div></div>" for n, t, c in [("01", "Get paid globally", "European IBAN access for eligible businesses."), ("02", "Pay across borders", "SEPA and SWIFT for international payments."), ("03", "Manage team spending", "Corporate cards and individual spending controls.")])
     return head("home", P) + header("home", P) + f'''
-<section class="hero dark" data-scroll="out">
+<section class="hero" data-scroll="out">
   <div class="hero__bg"><img src="assets/img/wave.webp" alt="" width="1440" height="810"></div><div class="tiles"></div>
   <div class="hero__col">
     <div class="hero__in">
@@ -249,7 +249,7 @@ def home():
   <div data-rv>{link("Meet your global account", "personal/")}</div>
 </div></section>
 
-<section class="panel dark tour" id="the-app" data-pin data-tour style="--n:5"><div class="tiles"></div>
+<section class="panel tour" id="the-app" data-pin data-tour style="--n:5"><div class="tiles"></div>
   <div class="tour__stage">
     <div class="tour__l">
       <p class="eb">MEET THE CASH ME APP</p>
@@ -261,7 +261,7 @@ def home():
       <div class="tour__glow"></div><div class="tour__ring" style="width:min(520px,60vh);height:min(520px,60vh)"></div><div class="tour__ring tour__ring--d" style="width:min(780px,92vh);height:min(780px,92vh)"></div>
       <div class="tour__bar"></div>
       <div class="phone tour__phone"><div class="phone__s">{tour_imgs}</div></div>
-      <div class="tour__num"><b>01</b>/ 05 · CASH ME APP</div>
+      <div class="tour__num"><b>01</b>/ 05</div>
     </div>
   </div>
 </section>
@@ -283,11 +283,11 @@ def home():
   {ccards()}
 </div></section>
 
-<section class="expand dark" data-pin>
+<section class="expand" data-pin>
   <div class="expand__st">
     <div class="expand__img"><img src="assets/img/people/lifestyle.jpg" alt="Friends enjoying time together in the city" width="2400" height="1600" loading="lazy"></div>
     <div class="expand__c"><p class="eb">LIFE DOESN’T STAY IN ONE CURRENCY</p><h2 class="h2">Neither should<br><em>your money.</em></h2>
-      <p class="lead" style="color:#dbe7f3">Hold multiple currencies. Convert when you need to. Keep your plans moving across borders.</p></div>
+      <p class="lead">Hold multiple currencies. Convert when you need to. Keep your plans moving across borders.</p></div>
   </div>
 </section>
 <div class="wrap"><div class="curr">{curr}</div><p class="note" style="margin-top:20px" data-rv>25+ supported currencies. Availability depends on your location and account.</p></div>
@@ -299,15 +299,13 @@ def home():
     <div class="rows" data-rv>{biz}</div><div data-rv>{btn("Explore business accounts", "business/")}</div></div>
 </div></section>
 
-<section class="panel dark sec"><div class="tiles"></div><div class="wrap split">
+<section class="panel sec"><div class="tiles"></div><div class="wrap split">
   <div class="stack"><p class="eb" data-rv>CONFIDENCE COMES STANDARD</p>{h2("Your money.", "<em>Your peace of mind.</em>")}
     <p class="lead" data-rv>Secure verification, transaction monitoring and added authentication help protect your account. Cash Me works with licensed financial partners to provide regulated services where applicable.</p>
     <div class="pills" data-rv><span>{ic("id")}Digital identity verification</span><span>{ic("lock")}Account security settings</span><span>{ic("shield")}3D Secure authentication</span></div>
     <div data-rv>{link("Get to know Cash Me", "company/")}</div></div>
   <div class="secu__vis" data-scroll><div class="tour__glow"></div><div class="tour__ring" style="width:460px;height:460px"></div><div class="tour__ring tour__ring--d" style="width:680px;height:680px"></div>{phone("security", P, alt="Cash Me app: profile, verification and security settings")}</div>
 </div><div class="grain"></div></section>
-<div class="divisor" aria-hidden="true"><svg class="divisor__c" viewBox="0 0 130 38"><path d="M0 0C28 0 34 38 65 38C96 38 102 0 130 0Z" fill="#050d16"/></svg><span class="divisor__s"><svg viewBox="0 0 5.5 7.5"><path d="M2.75 0V7.5M2.75 7.5L0 4.75M2.75 7.5L5.5 4.75" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-
 <section class="sec"><div class="wrap">
   <div class="sec__hd"><p class="eb" data-rv>GET STARTED</p>{h2("Make your", "<em>first move.</em>")}</div>
   {steps(STEPS_HOME)}
@@ -361,7 +359,7 @@ def business():
   <div class="sec__hd"><p class="eb" data-rv>01 / ONE PLACE TO MOVE FORWARD</p>{h2("More markets.", "<em>Less getting in the way.</em>")}</div>
   <div class="grid3">{fcard("recv", "Get paid globally", "Receive eligible international payments with a business IBAN through our licensed partners.", "01")}{fcard("send", "Keep business moving", "Pay suppliers and contractors using SEPA and SWIFT payment routes.", "02", .1)}{fcard("users", "Give your team room", "Issue corporate cards and manage individual spending limits.", "03", .2)}</div>
 </div></section>
-<section class="panel dark sec"><div class="tiles"></div><div class="wrap split">
+<section class="panel sec"><div class="tiles"></div><div class="wrap split">
   <div class="stack"><p class="eb" data-rv>02 / FROM OPPORTUNITY TO OPERATION</p>{h2("Your business.", "<em>In every currency.</em>")}
     <p class="lead" data-rv>Keep multi-currency balances together and convert when you need to pay. From a European client to a supplier in Asia, build a workflow that fits your business.</p>
     <div data-rv>{link("Compare business fees", P + "pricing/?type=business")}</div></div>
@@ -404,7 +402,7 @@ def pricing():
     def table(kind):
         rows = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in FEES[kind])
         return f'<div class="tbl-wrap" data-plan="{kind}"{"" if kind == "personal" else " hidden"} data-rv><table class="tbl"><caption>{kind.capitalize()} account fees</caption><thead><tr><th>Service</th><th>Fee</th><th>Details</th></tr></thead><tbody>{rows}</tbody></table></div>'
-    hero = f'''<section class="hero hero--page hero--c dark" data-scroll="out">
+    hero = f'''<section class="hero hero--page hero--c" data-scroll="out">
   <div class="hero__bg"><img src="{P}assets/img/wave.webp" alt="" width="1440" height="810"></div><div class="tiles"></div>
   <div class="hero__in" style="padding-bottom:190px"><div class="hero__c">
     <p class="eb" data-rv>PRICING / KNOW YOUR CASH ME ACCOUNT</p><h1 class="h1" data-rv style="--d:.08s">More possibility.<br><em>Clearer pricing.</em></h1>
@@ -477,11 +475,11 @@ def company():
   <div class="statrow"><div class="stat" data-rv><strong><span data-count="25">25</span>+</strong><span>Currencies supported</span></div><div class="stat" data-rv style="--d:.1s"><strong><span data-count="3">3</span></strong><span>Continents in our focus</span></div><div class="stat" data-rv style="--d:.2s"><strong><span data-count="1">1</span></strong><span>Connected platform</span></div></div>
   <div class="grid3">{fcard("globe", "For lives in motion", "Emigrants, expats and independent professionals who need to earn, spend and send across borders.")}{fcard("building", "For businesses going further", "LATAM companies, exporters and digital businesses working with clients and suppliers abroad.", d=.1)}{fcard("shield", "With the right foundations", "Digital onboarding and regulated financial services provided through licensed partners where applicable.", d=.2)}</div>
 </div></section>
-<section class="panel dark sec" id="how-we-work"><div class="tiles"></div><div class="wrap split">
+<section class="panel sec" id="how-we-work"><div class="tiles"></div><div class="wrap split">
   <div class="stack"><p class="eb" data-rv>02 / HOW WE WORK</p>{h2("One experience.", "<em>Shared expertise.</em>")}
     <p class="lead" data-rv>Cash Me brings together the product, onboarding experience and customer relationship. Licensed partners provide regulated services including accounts, payments and cards where applicable.</p>
     <p class="note" data-rv>Cash Me is a fintech platform, not a bank, EMI or crypto exchange.</p></div>
-  <div class="duo" data-rv><div>{logo("logo logo--w", False)}<p>Technology · experience · support</p></div><span>+</span><div>{ic("shield")}<h3>Licensed partners</h3><p>Regulated financial infrastructure</p></div></div>
+  <div class="duo" data-rv><div>{logo("logo", False)}<p>Technology · experience · support</p></div><span>+</span><div>{ic("shield")}<h3>Licensed partners</h3><p>Regulated financial infrastructure</p></div></div>
 </div><div class="grain"></div></section>
 <div style="height:clamp(70px,8vw,120px)"></div>
 {final(P, ["A world to", "<em>belong to.</em>"], "Discover what Cash Me can make possible for you.")}
@@ -505,7 +503,7 @@ HELP = [
 def help_support():
     P = "../"
     tops = "".join(f'<button type="button" data-cat="{c}" aria-pressed="{"true" if i == 0 else "false"}"><span>{"All topics" if c == "All" else c}</span><span>{i:02d}</span></button>' for i, c in enumerate(["All", "Accounts", "Payments", "Cards", "Security", "Crypto"]))
-    hero = f'''<section class="hero hero--page hero--c dark" data-scroll="out" style="min-height:min(680px,calc(100svh - 24px))">
+    hero = f'''<section class="hero hero--page hero--c" data-scroll="out" style="min-height:min(680px,calc(100svh - 24px))">
   <div class="hero__bg"><img src="{P}assets/img/wave.webp" alt="" width="1440" height="810"></div><div class="tiles"></div>
   <div class="hero__in"><div class="hero__c">
     <p class="eb" data-rv>HELP &amp; SUPPORT / WE’RE WITH YOU</p><h1 class="h1" data-rv style="--d:.08s">A little clarity.<br><em>A long way forward.</em></h1>
@@ -524,7 +522,7 @@ def help_support():
 # ───────────────────────── OPEN ACCOUNT / LOG IN ─────────────────────────
 def gate(page, P, left, box):
     return head(page, P) + header(page, P) + f'''
-<section class="gate dark" data-scroll="out">
+<section class="gate" data-scroll="out">
   <div class="hero__bg"><img src="{P}assets/img/wave.webp" alt="" width="1440" height="810"></div><div class="tiles"></div>
   <div class="gate__in"><div class="gate__l">{left}</div><div class="box" data-rv style="--d:.2s">{box}</div></div>
   <div class="grain"></div></section>

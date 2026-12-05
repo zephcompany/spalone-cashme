@@ -22,8 +22,8 @@
     const o = [.05, .09, .12, .16, .22]; let r = '', s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
     for (let y = 0; y < 6; y++) for (let x = 0; x < 6; x++) {
       const k = rnd(); if (k < .34) continue; const a = o[Math.floor(rnd() * o.length)];
-      r += k > .88 ? `<rect x='${x * 80 + 4}' y='${y * 80 + 4}' width='72' height='72' rx='20' fill='none' stroke='#fff' stroke-opacity='${a + .1}' stroke-width='1.4'/>`
-                   : `<rect x='${x * 80 + 4}' y='${y * 80 + 4}' width='72' height='72' rx='20' fill='#fff' fill-opacity='${a}'/>`;
+      r += k > .88 ? `<rect x='${x * 80 + 4}' y='${y * 80 + 4}' width='72' height='72' rx='20' fill='none' stroke='#1f6feb' stroke-opacity='${a + .1}' stroke-width='1.4'/>`
+                   : `<rect x='${x * 80 + 4}' y='${y * 80 + 4}' width='72' height='72' rx='20' fill='#1f6feb' fill-opacity='${a}'/>`;
     }
     return `url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480'>${r}</svg>`)}")`;
   };
