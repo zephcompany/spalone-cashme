@@ -8,6 +8,15 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
 
+  /* ── idioma: textos gerados pelo script + escolha manual guardada ── */
+  const LANG = (root.lang || 'en').slice(0, 2);
+  const TXT = {
+    en: { ans: n => `${n} ${n === 1 ? 'answer' : 'answers'}`, forq: q => ` for “${q}”`, personal: 'personal', business: 'business' },
+    pt: { ans: n => `${n} ${n === 1 ? 'resposta' : 'respostas'}`, forq: q => ` para “${q}”`, personal: 'pessoal', business: 'empresarial' },
+    es: { ans: n => `${n} ${n === 1 ? 'respuesta' : 'respuestas'}`, forq: q => ` para “${q}”`, personal: 'personal', business: 'de empresa' },
+  }[LANG] || null;
+  $$('[data-setlang]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('cm-lang', a.dataset.setlang); } catch (e) {} }));
+
   /* ── viúvas: junta as duas últimas palavras de títulos, parágrafos e botões ── */
   $$('h1,h2,h3,p,li,summary,.btn>span').forEach(el => {
     const tw = d.createTreeWalker(el, NodeFilter.SHOW_TEXT); let last = null, n;
@@ -175,7 +184,7 @@
   if (opts) {
     const set = v => {
       $$('[data-type]').forEach(e => e.hidden = e.dataset.type !== v);
-      $$('[data-type-text]').forEach(e => e.textContent = v);
+      $$('[data-type-text]').forEach(e => e.textContent = TXT[v]);
       $$('[data-type-href]').forEach(a => a.href = a.dataset.typeHref.replace('{t}', v));
     };
     $$('input', opts).forEach(i => i.addEventListener('change', () => i.checked && set(i.value)));
@@ -191,7 +200,7 @@
     const run = () => {
       const q = input.value.toLowerCase().trim(); let n = 0;
       items.forEach(it => { const ok = (cat === 'All' || it.dataset.cat === cat) && it.textContent.toLowerCase().includes(q); it.hidden = !ok; if (ok) n++; });
-      status.textContent = `${n} ${n === 1 ? 'answer' : 'answers'}${q ? ` for “${input.value.trim()}”` : ''}`; empty.hidden = n > 0;
+      status.textContent = TXT.ans(n) + (q ? TXT.forq(input.value.trim()) : ''); empty.hidden = n > 0;
     };
     input.addEventListener('input', run);
     tops.forEach(b => b.addEventListener('click', () => { cat = b.dataset.cat; tops.forEach(x => x.setAttribute('aria-pressed', x === b)); run(); }));

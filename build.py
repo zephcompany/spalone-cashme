@@ -123,6 +123,7 @@ def head(page, P):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
+<!--I18N-HEAD-->
 <link rel="icon" type="image/png" href="{P}assets/img/favicon.png">
 <link rel="preload" href="{P}assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,10 +144,10 @@ def header(page, P):
     return f'''<header class="hd"><div class="hd__in">
   <a href="{P or "./"}" aria-label="Cash Me home">{logo()}</a>
   <nav class="nav" aria-label="Main navigation"><span class="nav__pill"></span>{nav}</nav>
-  <div class="hd__r"><a class="hd__login" href="{P}log-in/">Log in</a>{btn("Open your account", P + "open-account/", "btn--sm")}
+  <div class="hd__r"><!--LANG-SW--><a class="hd__login" href="{P}log-in/">Log in</a>{btn("Open your account", P + "open-account/", "btn--sm")}
   <button class="burger" aria-label="Open navigation" aria-expanded="false"><span></span></button></div>
 </div></header>
-<nav class="menu" aria-label="Mobile navigation">{menu}</nav>
+<nav class="menu" aria-label="Mobile navigation">{menu}<!--LANG-SW--></nav>
 <main id="content">'''
 
 def footer(P):
@@ -381,8 +382,8 @@ PLANS = {
               ("Business Pro", "€99–199", "More control for your next stage of growth.", ["Everything in Business", "Team management", "Non-EEA IBAN available", "Eligible crypto on/off-ramp"], "€100–€250 one-time account opening. Crypto and add-ons subject to approval.")],
 }
 FEES = {
- "personal": [("Account opening", "€10–€25", "One-time"), ("EEA IBAN", "€5 setup + €1/month", "Personal"), ("Physical Mastercard", "€9.90–€14.90", "Depending on card and plan"), ("SEPA incoming / outgoing", "0.30% · minimum €1", "Per transfer"), ("SWIFT incoming", "0.40% · minimum €20", "Per transfer"), ("SWIFT outgoing", "0.50% · minimum €40", "Per transfer"), ("Currency conversion", "0.8–2.5% spread", "Currency pair and volume apply")],
- "business": [("Account opening", "€100–€250", "One-time · KYB required"), ("EEA IBAN", "€30 setup + €10/month", "Business"), ("Non-EEA IBAN", "€70 setup + €25/month", "Business Pro"), ("Virtual corporate card", "€2–€5", "Per card"), ("Physical corporate card", "€14.90", "Per card"), ("Crypto on/off-ramp", "0.75%", "Business Pro · eligible jurisdictions"), ("Currency conversion", "0.8–2.5% spread", "Currency pair and volume apply")],
+ "personal": [("Account opening", "€10–€25", "One-time"), ("EEA IBAN", "€5 setup + €1/month", "Personal accounts"), ("Physical Mastercard", "€9.90–€14.90", "Depending on card and plan"), ("SEPA incoming / outgoing", "0.30% · minimum €1", "Per transfer"), ("SWIFT incoming", "0.40% · minimum €20", "Per transfer"), ("SWIFT outgoing", "0.50% · minimum €40", "Per transfer"), ("Currency conversion", "0.8–2.5% spread", "Currency pair and volume apply")],
+ "business": [("Account opening", "€100–€250", "One-time · KYB required"), ("EEA IBAN", "€30 setup + €10/month", "Business accounts"), ("Non-EEA IBAN", "€70 setup + €25/month", "Business Pro"), ("Virtual corporate card", "€2–€5", "Per card"), ("Physical corporate card", "€14.90", "Per card"), ("Crypto on/off-ramp", "0.75%", "Business Pro · eligible jurisdictions"), ("Currency conversion", "0.8–2.5% spread", "Currency pair and volume apply")],
 }
 FAQ_PRICING = [
  ("Does Basic have a monthly fee?", "Basic has no monthly plan fee. A one-time opening fee and service-specific charges can still apply. See the fee table above and the final quote during onboarding."),
@@ -396,7 +397,7 @@ def pricing():
         out = []
         for n, (name, price, copy, items, note) in enumerate(PLANS[kind]):
             hl = n == 1
-            out.append(f'''<article class="plan{" plan--hl" if hl else ""}" data-rv style="--d:{n*.1}s"><div class="plan__hd"><h2>{name}</h2><span>{"MORE POSSIBILITIES" if hl else "YOUR FOUNDATION"}</span></div>
+            out.append(f'''<article class="plan{" plan--hl" if hl else ""}" data-rv style="--d:{n*.1}s"><div class="plan__hd"><h2>{name}&#8288;</h2><span>{"MORE POSSIBILITIES" if hl else "YOUR FOUNDATION"}</span></div>
   <p>{copy}</p><div class="plan__price">{price}<small>/ month</small></div>{btn("Choose " + name, f"{P}open-account/?type={kind}", "btn--light" if hl else "")}{checks(items)}<p class="note">{note}</p></article>''')
         return f'<div class="plans" data-plan="{kind}"{"" if kind == "personal" else " hidden"}>{"".join(out)}</div>'
     def table(kind):
@@ -562,11 +563,61 @@ def log_in():
 
 PAGES = {"": home, "personal": personal, "business": business, "pricing": pricing, "crypto": crypto, "company": company, "help-support": help_support, "open-account": open_account, "log-in": log_in}
 
+# ───────────────────────── idiomas ─────────────────────────
+# Inglês na raiz, português em /pt/ e espanhol em /es/. As páginas traduzidas são geradas a partir
+# da versão em inglês (i18n_tools.translate + dicionários em i18n_pt.py / i18n_es.py).
+import re, i18n_tools
+from i18n_data import TABLES, KEEP, CTX
+LANGS = ["en", "pt", "es"]
+HTML_LANG = {"en": "en", "pt": "pt-BR", "es": "es"}
+LANG_NAME = {"en": "English", "pt": "Português", "es": "Español"}
+SW_LABEL = {"en": "Language", "pt": "Idioma", "es": "Idioma"}
+# fusos de países de língua portuguesa e espanhola: a localização decide o idioma na primeira visita
+TZ_PT = r"^(America\/(Sao_Paulo|Bahia|Belem|Fortaleza|Recife|Maceio|Araguaina|Santarem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Eirunepe|Noronha)|Brazil\/.*|Europe\/Lisbon|Atlantic\/(Madeira|Azores|Cape_Verde)|Africa\/(Luanda|Maputo|Bissau|Sao_Tome))$"
+TZ_ES = r"^(Europe\/Madrid|Atlantic\/Canary|Africa\/(Ceuta|Malabo)|Pacific\/(Galapagos|Easter)|America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Bogota|Lima|Santiago|Punta_Arenas|Caracas|La_Paz|Asuncion|Montevideo|Guayaquil|Panama|Costa_Rica|El_Salvador|Guatemala|Tegucigalpa|Managua|Havana|Santo_Domingo|Puerto_Rico|Buenos_Aires|Cordoba|Mendoza|Argentina\/.*))$"
+HEAD_JS = """<script>/* idioma pela localização: fuso horário do visitante; depois o idioma do navegador; a escolha manual fica salva */
+(function(){var d=document,h=d.documentElement,cur=h.lang.slice(0,2),s=null;try{s=localStorage.getItem('cm-lang')}catch(e){}
+function geo(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+if(/%s/.test(tz))return'pt';if(/%s/.test(tz))return'es';
+var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+for(var i=0;i<n.length;i++){var c=String(n[i]||'').slice(0,2).toLowerCase();if(c==='pt'||c==='es'||c==='en')return c}return'en'}
+var q=/[?&]lang=(en|pt|es)\\b/.exec(location.search),want=q?q[1]:s;
+if(q){try{localStorage.setItem('cm-lang',q[1])}catch(e){}}
+if(!want&&cur==='en')want=geo();
+if(want&&want!==cur){var a=d.querySelector('link[rel="alternate"][hreflang="'+want+'"]');
+if(a){h.style.visibility='hidden';var qs=location.search.replace(/([?&])lang=[a-z]+&?/,'$1').replace(/[?&]$/,'');location.replace(a.getAttribute('href')+qs+location.hash)}}
+})();</script>""" % (TZ_PT, TZ_ES)
+
+def rel(frm, to, folder):
+    """Caminho relativo da página `folder` no idioma `frm` até a mesma página no idioma `to`."""
+    up = "../" * ((frm != "en") + (1 if folder else 0))
+    target = ("" if to == "en" else to + "/") + (folder + "/" if folder else "")
+    return (up + target) or "./"
+
+def localize(doc, lang, folder, missing):
+    if lang != "en":
+        table = dict(TABLES[lang]); table.update({k: v for (ctx, k), v in CTX[lang].items() if ctx == (folder or "home")})
+        doc = i18n_tools.translate(doc, table, KEEP, missing)
+        doc = doc.replace('="assets/', '="../assets/') if not folder else doc.replace('="../assets/', '="../../assets/')
+        doc = doc.replace('<html lang="en">', f'<html lang="{HTML_LANG[lang]}">', 1)
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{rel(lang, l, folder)}">\n' for l in LANGS)
+    alts += f'<link rel="alternate" hreflang="x-default" href="{rel(lang, "en", folder)}">\n'
+    sw = f'<div class="lang" role="group" aria-label="{SW_LABEL[lang]}">' + "".join(
+        f'<a href="{rel(lang, l, folder)}" data-setlang="{l}" hreflang="{l}" title="{LANG_NAME[l]}"{" aria-current=true" if l == lang else ""}>{l.upper()}</a>' for l in LANGS) + "</div>"
+    return doc.replace("<!--I18N-HEAD-->", alts + HEAD_JS, 1).replace("<!--LANG-SW-->", sw)
+
 if __name__ == "__main__":
+    missing = {l: set() for l in LANGS}
     for folder, fn in PAGES.items():
-        out_dir = os.path.join(HERE, folder)
-        os.makedirs(out_dir, exist_ok=True)
-        doc = fn()
-        with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(doc)
-        print(f"{(folder or 'home') + '/index.html':28s} {len(doc)//1024:4d} KB")
+        src = fn()
+        for lang in LANGS:
+            out_dir = os.path.join(HERE, "" if lang == "en" else lang, folder)
+            os.makedirs(out_dir, exist_ok=True)
+            doc = localize(src, lang, folder, missing[lang])
+            with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+                f.write(doc)
+        print(f"{(folder or 'home') + '/index.html':28s} {len(src)//1024:4d} KB  × {len(LANGS)} idiomas")
+    for lang in LANGS[1:]:
+        if missing[lang]:
+            print(f"\n[{lang}] {len(missing[lang])} textos sem tradução:")
+            for s in sorted(missing[lang]): print("   ", s)

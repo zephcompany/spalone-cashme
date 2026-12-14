@@ -9,6 +9,22 @@
 <meta property="og:description" content="Choose a personal or business account and continue to Cash Me secure onboarding.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="en" href="../open-account/">
+<link rel="alternate" hreflang="pt" href="../pt/open-account/">
+<link rel="alternate" hreflang="es" href="../es/open-account/">
+<link rel="alternate" hreflang="x-default" href="../open-account/">
+<script>/* idioma pela localização: fuso horário do visitante; depois o idioma do navegador; a escolha manual fica salva */
+(function(){var d=document,h=d.documentElement,cur=h.lang.slice(0,2),s=null;try{s=localStorage.getItem('cm-lang')}catch(e){}
+function geo(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+if(/^(America\/(Sao_Paulo|Bahia|Belem|Fortaleza|Recife|Maceio|Araguaina|Santarem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Eirunepe|Noronha)|Brazil\/.*|Europe\/Lisbon|Atlantic\/(Madeira|Azores|Cape_Verde)|Africa\/(Luanda|Maputo|Bissau|Sao_Tome))$/.test(tz))return'pt';if(/^(Europe\/Madrid|Atlantic\/Canary|Africa\/(Ceuta|Malabo)|Pacific\/(Galapagos|Easter)|America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Bogota|Lima|Santiago|Punta_Arenas|Caracas|La_Paz|Asuncion|Montevideo|Guayaquil|Panama|Costa_Rica|El_Salvador|Guatemala|Tegucigalpa|Managua|Havana|Santo_Domingo|Puerto_Rico|Buenos_Aires|Cordoba|Mendoza|Argentina\/.*))$/.test(tz))return'es';
+var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+for(var i=0;i<n.length;i++){var c=String(n[i]||'').slice(0,2).toLowerCase();if(c==='pt'||c==='es'||c==='en')return c}return'en'}
+var q=/[?&]lang=(en|pt|es)\b/.exec(location.search),want=q?q[1]:s;
+if(q){try{localStorage.setItem('cm-lang',q[1])}catch(e){}}
+if(!want&&cur==='en')want=geo();
+if(want&&want!==cur){var a=d.querySelector('link[rel="alternate"][hreflang="'+want+'"]');
+if(a){h.style.visibility='hidden';var qs=location.search.replace(/([?&])lang=[a-z]+&?/,'$1').replace(/[?&]$/,'');location.replace(a.getAttribute('href')+qs+location.hash)}}
+})();</script>
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,10 +38,10 @@
 <div class="prog" aria-hidden="true"></div><header class="hd"><div class="hd__in">
   <a href="../" aria-label="Cash Me home"><svg class="logo" viewBox="0 0 702 102" role="img" aria-label="Cash Me"><use href="#lg"/></svg></a>
   <nav class="nav" aria-label="Main navigation"><span class="nav__pill"></span><a href="../">Home</a><a href="../personal/">Personal</a><a href="../business/">Business</a><a href="../pricing/">Pricing</a><a href="../crypto/">Crypto</a><a href="../company/">Company</a><a href="../help-support/">Support</a></nav>
-  <div class="hd__r"><a class="hd__login" href="../log-in/">Log in</a><a class="btn btn--sm" href="../open-account/"><span>Open your account</span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></i></a>
+  <div class="hd__r"><div class="lang" role="group" aria-label="Language"><a href="../open-account/" data-setlang="en" hreflang="en" title="English" aria-current=true>EN</a><a href="../pt/open-account/" data-setlang="pt" hreflang="pt" title="Português">PT</a><a href="../es/open-account/" data-setlang="es" hreflang="es" title="Español">ES</a></div><a class="hd__login" href="../log-in/">Log in</a><a class="btn btn--sm" href="../open-account/"><span>Open your account</span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></i></a>
   <button class="burger" aria-label="Open navigation" aria-expanded="false"><span></span></button></div>
 </div></header>
-<nav class="menu" aria-label="Mobile navigation"><a href="../">Home<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../personal/">Personal<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../business/">Business<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../pricing/">Pricing<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../crypto/">Crypto<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../company/">Company<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../help-support/">Support<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../open-account/" aria-current=page>Open account<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../log-in/">Log in<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></nav>
+<nav class="menu" aria-label="Mobile navigation"><a href="../">Home<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../personal/">Personal<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../business/">Business<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../pricing/">Pricing<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../crypto/">Crypto<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../company/">Company<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../help-support/">Support<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../open-account/" aria-current=page>Open account<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="../log-in/">Log in<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><div class="lang" role="group" aria-label="Language"><a href="../open-account/" data-setlang="en" hreflang="en" title="English" aria-current=true>EN</a><a href="../pt/open-account/" data-setlang="pt" hreflang="pt" title="Português">PT</a><a href="../es/open-account/" data-setlang="es" hreflang="es" title="Español">ES</a></div></nav>
 <main id="content">
 <section class="gate" data-scroll="out">
   <div class="hero__bg"><img src="../assets/img/wave.webp" alt="" width="1440" height="810"></div><div class="tiles"></div>
